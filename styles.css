@@ -1,0 +1,110 @@
+/* Spanish Learning Extension Styles */
+
+/* Translated word styling */
+.spanish-learning-word {
+  color: #1d9bf0;
+  background-color: rgba(29, 155, 240, 0.1);
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: help;
+  position: relative;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(29, 155, 240, 0.5);
+  text-underline-offset: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.spanish-learning-word:hover {
+  background-color: rgba(29, 155, 240, 0.2);
+}
+
+/* Tooltip showing original word */
+.spanish-learning-word::after {
+  content: attr(data-original);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #000;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 10000;
+  pointer-events: none;
+  margin-bottom: 4px;
+  font-weight: normal;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Tooltip arrow */
+.spanish-learning-word::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+.spanish-learning-word:hover::after,
+.spanish-learning-word:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Dark mode support (X.com uses dark backgrounds) */
+@media (prefers-color-scheme: dark) {
+  .spanish-learning-word {
+    color: #1d9bf0;
+    background-color: rgba(29, 155, 240, 0.15);
+  }
+
+  .spanish-learning-word:hover {
+    background-color: rgba(29, 155, 240, 0.25);
+  }
+
+  .spanish-learning-word::after {
+    background-color: #fff;
+    color: #000;
+  }
+
+  .spanish-learning-word::before {
+    border-top-color: #fff;
+  }
+}
+
+/* Handle X.com's dark themes */
+[data-color-mode="dark"] .spanish-learning-word,
+.dark .spanish-learning-word {
+  color: #1d9bf0;
+  background-color: rgba(29, 155, 240, 0.15);
+}
+
+[data-color-mode="dark"] .spanish-learning-word:hover,
+.dark .spanish-learning-word:hover {
+  background-color: rgba(29, 155, 240, 0.25);
+}
+
+[data-color-mode="dark"] .spanish-learning-word::after,
+.dark .spanish-learning-word::after {
+  background-color: #fff;
+  color: #000;
+}
+
+[data-color-mode="dark"] .spanish-learning-word::before,
+.dark .spanish-learning-word::before {
+  border-top-color: #fff;
+}

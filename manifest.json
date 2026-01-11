@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Spanish Learning on X",
+  "version": "1.0.0",
+  "description": "Learn Spanish passively by replacing random words in tweets with their Spanish translations",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.x.com/*", "*://x.com/*"],
+      "js": ["dictionary.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
